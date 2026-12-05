@@ -1,0 +1,13 @@
+id_venta,fecha,cliente,ciudad,categoria,producto,cantidad,precio_unitario,metodo_pago
+1001,2026-01-03,Ana Perez,Santo Domingo,Accesorios,Mouse Inalambrico,2,25.00,Tarjeta
+1002,2026-01-04,Luis Gomez,Santiago,Audio,Audifonos Bluetooth,1,60.00,Efectivo
+1003,2026-01-05,Maria Diaz,Santo Domingo,Computacion,Teclado Mecanico,1,85.00,Tarjeta
+1004,2026-01-07,Carlos Ruiz,La Romana,Accesorios,Soporte Laptop,3,30.00,Transferencia
+1005,2026-01-08,Ana Perez,Santo Domingo,Audio,Microfono USB,1,75.00,Tarjeta
+1006,2026-01-10,Sofia Mendez,Santiago,Computacion,Monitor 24 Pulgadas,1,190.00,Transferencia
+1007,2026-01-12,Pedro Castro,Santo Domingo,Accesorios,Mouse Inalambrico,1,25.00,Efectivo
+1008,2026-01-14,Maria Diaz,Santo Domingo,Computacion,Webcam HD,2,50.00,Tarjeta
+1009,2026-01-16,Luis Gomez,Santiago,Accesorios,Hub USB-C,2,40.00,Transferencia
+1010,2026-01-18,Elena Torres,Punta Cana,Computacion,Monitor 24 Pulgadas,2,190.00,Tarjeta
+1011,2026-01-20,Carlos Ruiz,La Romana,Audio,Audifonos Bluetooth,2,60.00,Tarjeta
+1012,2026-01-22,Ana Perez,Santo Domingo,Computacion,Teclado Mecanico,1,85.00,Transferencia

@@ -1,0 +1,25 @@
+# Entornos virtuales de Python (nunca se suben a GitHub)
+.venv/
+venv/
+env/
+
+# Archivos compilados y caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+
+# Secretos y llaves de API (NUNCA subir contraseñas, llaves de AWS ni tokens de IA)
+.env
+*.pem
+*.key
+credentials.json
+
+# Archivos temporales del sistema y de Excel
+.DS_Store
+Thumbs.db
+~$*.xlsx
+~$*.xls
+
+# Bases de datos temporales generadas por scripts si se desea ignorar
+*.tmp
