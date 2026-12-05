@@ -27,9 +27,9 @@ flowchart TD
 
 ## Módulo 00: VS Code, Terminal y Git/GitHub (Tu Taller)
 - [x] **00.1** Entorno en VS Code: carpetas, archivos, terminal integrada y vista de diagramas.
-- [ ] **00.2** ¿Qué es Git? El ciclo `Editar -> git add -> git commit -> git push`.
-- [ ] **00.3** Comandos diarios: `git status`, `git log`, `git pull` y cómo deshacer errores sin pánico.
-- [ ] **00.4** Ramas (`branch`) y fusiones (`merge`): cómo trabajan los equipos reales.
+- [x] **00.2** ¿Qué es Git? El ciclo `Editar -> git add -> git commit -> git push`.
+- [x] **00.3** Comandos diarios: `git status`, `git log`, `git pull` y cómo deshacer errores sin pánico.
+- [x] **00.4** Ramas (`branch`) y fusiones (`merge`): cómo trabajan los equipos reales.
 - [ ] 🏆 **PROYECTO 00:** Crear tu primera nota de aprendizaje, trabajarla en una rama, fusionarla a `main` y subirla a GitHub.
 
 ## Módulo 01: Excel para Análisis de Datos (Ver y Pensar en Datos)
