@@ -1,0 +1,44 @@
+# 🔖 MI PROGRESO — Marcador Oficial del Curso
+
+> **¿Cómo retomar el curso otro día cuando prendas la PC?**
+> 1. Abre esta carpeta en Visual Studio Code (`C:\Users\Edgar\Documents\academia-ciencia-datos`).
+> 2. En el chat con tu profesor, escribe simplemente: **"Sigamos el curso"** (o **"Revisa MI_PROGRESO.md y continuemos"**).
+> 3. Al terminar cada clase, tu profesor actualizará este archivo y lo subirá a GitHub para que **nunca pierdas el hilo**.
+
+---
+
+## 📍 Estado Actual (Última Sesión)
+
+- **Estudiante:** Edgar
+- **Nivel inicial:** 0 (desde cero absoluto, paso a paso y entendiendo todo)
+- **Fecha de última actualización:** 2026-12-05
+- **Módulo actual:** `Módulo 00 — VS Code y Git/GitHub`
+- **Lección actual:** `00.1 — Conociendo VS Code, la terminal y el primer comando de Git`
+- **Estado de la lección:** 🟡 En curso (pendiente completar el primer micro-reto en VS Code)
+- **Próximo paso exacto:** Verificar que Edgar abrió el proyecto en VS Code, ejecutó `git status` y aprendió a guardar su primer cambio con `git add` + `git commit` + `git push`.
+
+---
+
+## 🗺️ Mapa de Avance y Proyectos por Módulo
+
+Al terminar las lecciones de **cada herramienta/lenguaje**, harás un **Proyecto Práctico Real** para dominar lo aprendido antes de pasar al siguiente módulo:
+
+| Módulo | Tecnología | Lecciones | Proyecto Práctico del Módulo | Estado |
+| :--- | :--- | :---: | :--- | :--- |
+| **00** | VS Code y Git/GitHub | 0 / 4 | **Proyecto 00:** Tu primer diario de aprendizaje versionado en GitHub | 🟡 En curso |
+| **01** | Excel | 0 / 5 | **Proyecto 01:** Reporte gerencial de ventas y KPIs de DataShop en Excel | ⚪ Pendiente |
+| **02** | SQL | 0 / 6 | **Proyecto 02:** Auditoría y análisis completo de negocio con consultas SQL | ⚪ Pendiente |
+| **03** | Python | 0 / 7 | **Proyecto 03:** Analizador automático de ventas con Python + Pandas + gráficas | ⚪ Pendiente |
+| **04** | Ciencia de Datos y ML | 0 / 6 | **Proyecto 04:** Modelo predictivo real (predecir ventas o fuga de clientes) | ⚪ Pendiente |
+| **05** | Tableau | 0 / 4 | **Proyecto 05:** Dashboard ejecutivo interactivo para toma de decisiones | ⚪ Pendiente |
+| **06** | AWS Cloud | 0 / 5 | **Proyecto 06:** Data Lake en S3 + consultas SQL en la nube con Athena | ⚪ Pendiente |
+| **07** | Agentes de IA | 0 / 5 | **Proyecto 07:** Agente Analista de Datos en Python que responde preguntas sobre tus tablas | ⚪ Pendiente |
+| **08** | Portafolio Final | 0 / 4 | **Proyecto Final End-to-End:** Solución completa lista para entrevistas de trabajo | ⚪ Pendiente |
+
+---
+
+## 📝 Bitácora de Clases
+
+| Fecha | Módulo / Lección | Qué aprendiste hoy |
+| :--- | :--- | :--- |
+| 2026-12-05 | Preparación + Inicio Módulo 00 | Creación de la academia en `Documentos`, conexión con GitHub y mapa completo de la carrera. |
