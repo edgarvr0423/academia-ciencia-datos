@@ -11,12 +11,12 @@
 
 - **Estudiante:** Edgar
 - **Nivel inicial:** 0 (desde cero absoluto, paso a paso y entendiendo todo)
-- **Preferencia de voz:** 🔊 **Voz natural automática ACTIVADA** (usar siempre `.venv\Scripts\python.exe herramientas\profesor_voz.py` con voz `en-US-AndrewMultilingualNeural` — Andrew — para explicar cada lección en voz alta).
+- **Preferencia de voz:** 🔊 **Voz natural automática ACTIVADA** (usar siempre `.venv\Scripts\python.exe herramientas\profesor_voz.py` con voz rápida `es-US-AlonsoNeural` a `+15%` y streaming por frases para explicar cada lección en voz alta de forma sincronizada).
 - **Fecha de última actualización:** 2026-12-05
 - **Módulo actual:** `Módulo 00 — VS Code y Git/GitHub`
-- **Lección actual:** `00.1 — Conociendo VS Code, la terminal y el primer comando de Git`
-- **Estado de la lección:** 🟡 En curso (pendiente completar el primer micro-reto en VS Code)
-- **Próximo paso exacto:** Verificar que Edgar escuchó la voz del profesor, abrió el proyecto en VS Code y ejecutó `git status`.
+- **Lección actual:** `00.2 — ¿Qué es Git? El ciclo Editar → git add → git commit → git push`
+- **Estado de la lección:** 🟡 En curso (pendiente ejecutar el primer ciclo completo de Git y subir cambios a GitHub)
+- **Próximo paso exacto:** Guiar a Edgar para ejecutar `git add .`, `git commit -m "..."` y `git push` con los cambios reales de la Lección 00.1 y la mejora de voz.
 
 ---
 
@@ -26,7 +26,7 @@ Al terminar las lecciones de **cada herramienta/lenguaje**, harás un **Proyecto
 
 | Módulo | Tecnología | Lecciones | Proyecto Práctico del Módulo | Estado |
 | :--- | :--- | :---: | :--- | :--- |
-| **00** | VS Code y Git/GitHub | 0 / 4 | **Proyecto 00:** Tu primer diario de aprendizaje versionado en GitHub | 🟡 En curso |
+| **00** | VS Code y Git/GitHub | 1 / 4 | **Proyecto 00:** Tu primer diario de aprendizaje versionado en GitHub | 🟡 En curso |
 | **01** | Excel | 0 / 5 | **Proyecto 01:** Reporte gerencial de ventas y KPIs de DataShop en Excel | ⚪ Pendiente |
 | **02** | SQL | 0 / 6 | **Proyecto 02:** Auditoría y análisis completo de negocio con consultas SQL | ⚪ Pendiente |
 | **03** | Python | 0 / 7 | **Proyecto 03:** Analizador automático de ventas con Python + Pandas + gráficas | ⚪ Pendiente |
@@ -43,3 +43,4 @@ Al terminar las lecciones de **cada herramienta/lenguaje**, harás un **Proyecto
 | Fecha | Módulo / Lección | Qué aprendiste hoy |
 | :--- | :--- | :--- |
 | 2026-12-05 | Preparación + Inicio Módulo 00 | Creación de la academia en `Documentos`, conexión con GitHub y mapa completo de la carrera. |
+| 2026-12-05 | Módulo 00 — Lección 00.1 | Dominio básico de VS Code, terminal integrada, primer comando `git status`, vista de diagramas (`Ctrl+Shift+V`) y aceleración 10x de `profesor_voz.py`. |

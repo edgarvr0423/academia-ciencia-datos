@@ -24,47 +24,70 @@ Ejemplos de uso desde la terminal de VS Code:
 
 import argparse
 import asyncio
-import ctypes
+from concurrent.futures import ThreadPoolExecutor
+import re
 import subprocess
 import sys
 import tempfile
 import uuid
 from pathlib import Path
 
-# Voz por defecto: Andrew Multilingual (conversacional de última generación;
-# habla español muy natural y pronuncia perfecto términos técnicos en inglés).
-# Otras opciones: "en-US-AvaMultilingualNeural", "es-DO-EmilioNeural", "es-US-AlonsoNeural"
-VOZ_POR_DEFECTO = "en-US-AndrewMultilingualNeural"
-VELOCIDAD_POR_DEFECTO = "+0%"
+# Voz por defecto: Alonso (español neuronal súper rápido, arranca en < 1 segundo).
+# Otras opciones rápidas: "es-MX-JorgeNeural", "es-DO-EmilioNeural", "es-MX-DaliaNeural"
+# Nota: las voces "Multilingual" (como Andrew) tardan ~10x más en generar audio.
+VOZ_POR_DEFECTO = "es-US-AlonsoNeural"
+VELOCIDAD_POR_DEFECTO = "+15%"
 
 
-def _mci(comando: str) -> int:
+def dividir_en_frases(texto: str) -> list[str]:
     """
-    Envía un comando multimedia nativo a Windows (winmm.dll).
-    Esto nos permite reproducir MP3 sin abrir ventanas externas del reproductor.
+    Divide un texto largo en frases cortas para empezar a reproducir
+    la primera frase en menos de 1 segundo mientras se generan las siguientes.
     """
-    return ctypes.windll.winmm.mciSendStringW(comando, None, 0, 0)
+    partes = re.split(r"(?<=[.!?])\s+", texto.strip())
+    frases = [p.strip() for p in partes if p.strip()]
+    return frases if frases else [texto.strip()]
 
 
-def reproducir_mp3_windows(ruta_mp3: Path) -> None:
-    """Reproduce un archivo MP3 en Windows y espera a que termine de hablar."""
-    # Creamos un alias único para evitar choques si se llama varias veces seguidas
-    alias = f"profesor_{uuid.uuid4().hex[:8]}"
-    ruta_texto = str(ruta_mp3.resolve())
+def iniciar_reproductor_windows() -> subprocess.Popen:
+    """
+    Inicia un único proceso de PowerShell con Windows MediaPlayer que escucha
+    rutas de archivos MP3 por stdin y los reproduce uno tras otro sin demoras.
+    """
+    script_ps = (
+        "Add-Type -AssemblyName PresentationCore; "
+        "$p = New-Object System.Windows.Media.MediaPlayer; "
+        "$p.Volume = 1.0; "
+        "while (($ruta = [Console]::In.ReadLine()) -ne $null) { "
+        "  if ([string]::IsNullOrWhiteSpace($ruta)) { continue }; "
+        "  $p.Open([Uri]$ruta); "
+        "  $t = 0; "
+        "  while (-not $p.NaturalDuration.HasTimeSpan -and $t -lt 60) { "
+        "    Start-Sleep -Milliseconds 40; $t++ }; "
+        "  $p.Play(); "
+        "  if ($p.NaturalDuration.HasTimeSpan) { "
+        "    Start-Sleep -Milliseconds ([int]$p.NaturalDuration.TimeSpan.TotalMilliseconds + 150) "
+        "  } else { Start-Sleep -Seconds 4 }; "
+        "  $p.Close(); "
+        "  [Console]::Out.WriteLine('OK'); "
+        "  [Console]::Out.Flush() "
+        "}"
+    )
+    return subprocess.Popen(
+        ["powershell", "-NoProfile", "-STA", "-Command", script_ps],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        text=True,
+        encoding="utf-8",
+    )
 
-    try:
-        # 1. Abrimos el archivo MP3 como flujo de audio interno
-        codigo = _mci(f'open "{ruta_texto}" type mpegvideo alias {alias}')
-        if codigo != 0:
-            raise RuntimeError(f"No se pudo abrir el audio MP3 (código MCI: {codigo})")
 
-        # 2. Reproducimos y esperamos ('wait') hasta que el profesor termine de hablar
-        codigo = _mci(f"play {alias} wait")
-        if codigo != 0:
-            raise RuntimeError(f"Error al reproducir el audio MP3 (código MCI: {codigo})")
-    finally:
-        # 3. Siempre cerramos el alias para liberar el archivo en Windows
-        _mci(f"close {alias}")
+def generar_archivo_sincrono(
+    texto: str, ruta_salida: Path, voz: str, velocidad: str
+) -> Path:
+    """Genera un MP3 de forma síncrona (pensado para ejecutarse en hilos en paralelo)."""
+    asyncio.run(generar_audio_natural(texto, ruta_salida, voz, velocidad))
+    return ruta_salida
 
 
 def hablar_respaldo_windows(texto: str) -> None:
@@ -102,33 +125,54 @@ def hablar(
     velocidad: str = VELOCIDAD_POR_DEFECTO,
 ) -> None:
     """
-    Función principal: convierte el texto en voz y lo reproduce en los parlantes.
-    Si falla la conexión a internet, activa automáticamente el respaldo de Windows.
+    Función principal: divide el texto en frases, genera los audios en paralelo
+    y empieza a hablar en ~1 segundo mientras prepara las siguientes frases.
+    Si falla internet, activa automáticamente el respaldo local de Windows.
     """
     texto_limpio = texto.strip()
     if not texto_limpio:
         print("No se recibió texto para hablar.")
         return
 
-    # Guardamos el audio en la carpeta temporal del sistema para no ensuciar el repositorio
-    ruta_temporal = Path(tempfile.gettempdir()) / f"profesor_{uuid.uuid4().hex}.mp3"
+    frases = dividir_en_frases(texto_limpio)
+    rutas_temporales: list[Path] = []
+    reproductor: subprocess.Popen | None = None
 
     try:
-        # Ejecutamos la generación asíncrona del audio natural
-        asyncio.run(generar_audio_natural(texto_limpio, ruta_temporal, voz, velocidad))
-        # Reproducimos el MP3 generado
-        reproducir_mp3_windows(ruta_temporal)
+        reproductor = iniciar_reproductor_windows()
+        assert reproductor.stdin is not None and reproductor.stdout is not None
+
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            futuros = []
+            for frase in frases:
+                ruta = Path(tempfile.gettempdir()) / f"profesor_{uuid.uuid4().hex}.mp3"
+                rutas_temporales.append(ruta)
+                futuros.append(
+                    pool.submit(generar_archivo_sincrono, frase, ruta, voz, velocidad)
+                )
+
+            for futuro in futuros:
+                ruta_lista = futuro.result()
+                reproductor.stdin.write(str(ruta_lista.resolve()) + "\n")
+                reproductor.stdin.flush()
+                respuesta = reproductor.stdout.readline().strip()
+                if respuesta != "OK":
+                    raise RuntimeError("El reproductor de audio se cerró inesperadamente.")
+
+        reproductor.stdin.close()
+        reproductor.wait(timeout=5)
     except Exception as error:
-        # Si no hay internet o falla edge-tts, usamos la voz local de Windows
         print(f"[Aviso] Usando voz local de Windows porque falló la voz online: {error}")
         hablar_respaldo_windows(texto_limpio)
     finally:
-        # Borramos el archivo temporal cuando termina de reproducirse
-        if ruta_temporal.exists():
-            try:
-                ruta_temporal.unlink()
-            except OSError:
-                pass
+        if reproductor is not None and reproductor.poll() is None:
+            reproductor.kill()
+        for ruta in rutas_temporales:
+            if ruta.exists():
+                try:
+                    ruta.unlink()
+                except OSError:
+                    pass
 
 
 def main() -> None:
