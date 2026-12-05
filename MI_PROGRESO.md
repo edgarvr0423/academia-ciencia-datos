@@ -11,11 +11,12 @@
 
 - **Estudiante:** Edgar
 - **Nivel inicial:** 0 (desde cero absoluto, paso a paso y entendiendo todo)
+- **Preferencia de voz:** 🔊 **Voz natural automática ACTIVADA** (usar siempre `.venv\Scripts\python.exe herramientas\profesor_voz.py` con voz `es-MX-JorgeNeural` para explicar cada lección en voz alta).
 - **Fecha de última actualización:** 2026-12-05
 - **Módulo actual:** `Módulo 00 — VS Code y Git/GitHub`
 - **Lección actual:** `00.1 — Conociendo VS Code, la terminal y el primer comando de Git`
 - **Estado de la lección:** 🟡 En curso (pendiente completar el primer micro-reto en VS Code)
-- **Próximo paso exacto:** Verificar que Edgar abrió el proyecto en VS Code, ejecutó `git status` y aprendió a guardar su primer cambio con `git add` + `git commit` + `git push`.
+- **Próximo paso exacto:** Verificar que Edgar escuchó la voz del profesor, abrió el proyecto en VS Code y ejecutó `git status`.
 
 ---
 

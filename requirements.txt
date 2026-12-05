@@ -1,0 +1,2 @@
+# Librerías del entorno de aprendizaje (se irán agregando conforme avancemos de módulo)
+edge-tts>=7.0.0
