@@ -31,9 +31,10 @@ import tempfile
 import uuid
 from pathlib import Path
 
-# Voz por defecto: Jorge (español latinoamericano, clara y natural para clases).
-# Otras opciones geniales: "es-DO-EmilioNeural", "es-CO-GonzaloNeural", "es-MX-DaliaNeural"
-VOZ_POR_DEFECTO = "es-MX-JorgeNeural"
+# Voz por defecto: Andrew Multilingual (conversacional de última generación;
+# habla español muy natural y pronuncia perfecto términos técnicos en inglés).
+# Otras opciones: "en-US-AvaMultilingualNeural", "es-DO-EmilioNeural", "es-US-AlonsoNeural"
+VOZ_POR_DEFECTO = "en-US-AndrewMultilingualNeural"
 VELOCIDAD_POR_DEFECTO = "+0%"
 
 

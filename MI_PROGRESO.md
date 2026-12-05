@@ -11,7 +11,7 @@
 
 - **Estudiante:** Edgar
 - **Nivel inicial:** 0 (desde cero absoluto, paso a paso y entendiendo todo)
-- **Preferencia de voz:** 🔊 **Voz natural automática ACTIVADA** (usar siempre `.venv\Scripts\python.exe herramientas\profesor_voz.py` con voz `es-MX-JorgeNeural` para explicar cada lección en voz alta).
+- **Preferencia de voz:** 🔊 **Voz natural automática ACTIVADA** (usar siempre `.venv\Scripts\python.exe herramientas\profesor_voz.py` con voz `en-US-AndrewMultilingualNeural` — Andrew — para explicar cada lección en voz alta).
 - **Fecha de última actualización:** 2026-12-05
 - **Módulo actual:** `Módulo 00 — VS Code y Git/GitHub`
 - **Lección actual:** `00.1 — Conociendo VS Code, la terminal y el primer comando de Git`
