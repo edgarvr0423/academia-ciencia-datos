@@ -30,10 +30,10 @@ flowchart TD
 - [x] **00.2** ¿Qué es Git? El ciclo `Editar -> git add -> git commit -> git push`.
 - [x] **00.3** Comandos diarios: `git status`, `git log`, `git pull` y cómo deshacer errores sin pánico.
 - [x] **00.4** Ramas (`branch`) y fusiones (`merge`): cómo trabajan los equipos reales.
-- [ ] 🏆 **PROYECTO 00:** Crear tu primera nota de aprendizaje, trabajarla en una rama, fusionarla a `main` y subirla a GitHub.
+- [x] 🏆 **PROYECTO 00:** Crear tu primera nota de aprendizaje, trabajarla en una rama, fusionarla a `main` y subirla a GitHub.
 
 ## Módulo 01: Excel para Análisis de Datos (Ver y Pensar en Datos)
-- [ ] **01.1** Pensar en tablas: filas (registros), columnas (variables) y tipos de datos (texto, número, fecha).
+- [x] **01.1** Pensar en tablas: filas (registros), columnas (variables) y tipos de datos (texto, número, fecha).
 - [ ] **01.2** Fórmulas esenciales de negocio: `SUMA`, `PROMEDIO`, `SI`, `SUMAR.SI.CONJUNTO`, `CONTAR.SI.CONJUNTO`.
 - [ ] **01.3** Cruzar tablas con `BUSCARX (XLOOKUP)` y manejar errores con `SI.ERROR`.
 - [ ] **01.4** Limpieza de datos: quitar duplicados, separar textos y arreglar fechas.
